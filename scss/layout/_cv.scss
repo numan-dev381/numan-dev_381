@@ -1,0 +1,64 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+// CV download section
+.cv-box {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(30px, 5vw, 50px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 24px;
+    text-align: center;
+
+    .cv-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+        background: rgba($accent-purple, 0.2);
+        border-radius: 20px;
+        color: $accent-lavender;
+        font-size: 2.2rem;
+    }
+
+    h3 {
+        margin-bottom: 12px;
+        font-size: clamp(1.4rem, 3vw, 1.8rem);
+        font-weight: 800;
+    }
+
+    p {
+        max-width: 520px;
+        margin: 0 auto 26px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.8;
+    }
+
+    .btn-brand {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    // message shown when the CV is not ready yet
+    .cv-note {
+        margin: 18px auto 0;
+        color: $accent-lavender;
+        font-weight: 500;
+
+        &:empty {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cv-box .btn-brand {
+        width: 100%;
+    }
+}

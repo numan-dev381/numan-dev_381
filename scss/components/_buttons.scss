@@ -1,0 +1,38 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+.btn-brand,
+.btn-brand-outline {
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 0.3s ease;
+
+    &:hover {
+        color: #ffffff;
+        transform: translateY(-3px);
+    }
+}
+
+.btn-brand {
+    background: $accent-purple;
+    border: 2px solid $accent-purple;
+
+    &:hover {
+        background: #7c3aed;
+        border-color: #7c3aed;
+        box-shadow: 0 10px 25px rgba($accent-purple, 0.4);
+    }
+}
+
+.btn-brand-outline {
+    background: transparent;
+    border: 2px solid rgba($accent-lavender, 0.5);
+
+    &:hover {
+        background: rgba($accent-lavender, 0.15);
+        border-color: $accent-lavender;
+    }
+}

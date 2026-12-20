@@ -1,0 +1,293 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+// Shared style for every section below the hero
+.section {
+    padding: clamp(70px, 9vw, 110px) 0;
+    background: #0b0719;
+    color: #ffffff;
+    scroll-margin-top: 80px; // keeps the heading below the fixed navbar
+}
+
+// Alternate background so sections look different from each other
+.section-alt {
+    background: #100b2e;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: clamp(35px, 5vw, 60px);
+
+    .section-label {
+        display: inline-block;
+        color: $accent-lavender;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    h2 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+        margin: 8px 0 0;
+
+        &::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            margin: 15px auto 0;
+            background: $accent-purple;
+            border-radius: 4px;
+        }
+    }
+}
+
+// About section
+.about-card {
+    height: 100%;
+    padding: clamp(24px, 3vw, 40px);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 20px;
+
+    p {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 1.05rem;
+        line-height: 1.9;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .about-greeting {
+        color: #ffffff;
+        font-size: 1.25rem;
+        font-weight: 600;
+    }
+}
+
+.about-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: $accent-purple;
+    }
+
+    i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        background: rgba($accent-purple, 0.2);
+        border-radius: 12px;
+        color: $accent-lavender;
+        font-size: 1.3rem;
+    }
+
+    div {
+        min-width: 0;
+        word-break: break-word; // stops the long email from overflowing on phones
+    }
+
+    small {
+        display: block;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    strong {
+        font-weight: 600;
+    }
+}
+
+// Skills section
+.skill-card {
+    height: 100%;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 20px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-8px);
+        border-color: $accent-purple;
+        box-shadow: 0 15px 35px rgba($accent-purple, 0.25);
+    }
+
+    .skill-card-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        font-size: 1.2rem;
+        font-weight: 700;
+
+        i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba($accent-purple, 0.2);
+            border-radius: 12px;
+            color: $accent-lavender;
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 16px 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-align: center;
+        transition: background 0.3s ease, transform 0.3s ease;
+
+        &:hover {
+            background: rgba($accent-purple, 0.25);
+            transform: scale(1.05);
+        }
+
+        i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.1rem; // same height for every icon, so all tiles match
+            font-size: 2.1rem;
+            line-height: 1;
+            color: $accent-lavender;
+        }
+    }
+}
+
+// Education timeline
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: 0 auto;
+    padding-left: 40px;
+
+    // the vertical line
+    &::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(to bottom, $accent-purple, rgba($accent-purple, 0.1));
+        border-radius: 3px;
+    }
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    // the dot on the line
+    &::before {
+        content: "";
+        position: absolute;
+        left: -37px;
+        top: 30px;
+        width: 18px;
+        height: 18px;
+        background: $accent-purple;
+        border: 4px solid #0b0719;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px $accent-purple;
+    }
+}
+
+.timeline-card {
+    padding: 26px 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 18px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateX(8px);
+        border-color: $accent-purple;
+        box-shadow: 0 12px 30px rgba($accent-purple, 0.2);
+    }
+
+    .timeline-badge {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 4px 14px;
+        background: rgba($accent-purple, 0.2);
+        border-radius: 50px;
+        color: $accent-lavender;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    h3 {
+        margin: 0 0 8px;
+        font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+        font-weight: 700;
+    }
+
+    .timeline-place {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.75);
+
+        i {
+            margin-right: 6px;
+            color: $accent-lavender;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .timeline {
+        padding-left: 34px;
+    }
+
+    .timeline-item::before {
+        left: -31px;
+    }
+
+    .timeline-card {
+        padding: 20px;
+    }
+}

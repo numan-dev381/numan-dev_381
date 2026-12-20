@@ -1,0 +1,26 @@
+{
+  "name": "numan-dev_381",
+  "version": "1.0.0",
+  "description": "Personal Portfolio – Numan Nasir | Software Engineer |",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass:build": "sass scss/main.scss css/style.css --style=compressed",
+    "sass:watch": "sass --watch scss/main.scss:css/style.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/numan-dev381/numan-dev_381.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/numan-dev381/numan-dev_381/issues"
+  },
+  "homepage": "https://github.com/numan-dev381/numan-dev_381#readme",
+  "devDependencies": {
+    "sass": "^2.2.0"
+  }
+}

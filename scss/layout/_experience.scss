@@ -1,0 +1,57 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+// Experience section (uses the same timeline as Education)
+.experience-intro {
+    margin: 14px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.8;
+}
+
+.experience-list {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.7;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        i {
+            flex-shrink: 0;
+            margin-top: 4px;
+            color: $accent-purple;
+        }
+    }
+}
+
+.experience-tags {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba($accent-lavender, 0.15);
+
+    small {
+        display: block;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    span {
+        display: inline-block;
+        margin: 0 8px 8px 0;
+        padding: 6px 14px;
+        background: rgba($accent-purple, 0.18);
+        border: 1px solid rgba($accent-lavender, 0.25);
+        border-radius: 50px;
+        color: $accent-lavender;
+        font-size: 0.88rem;
+        font-weight: 500;
+    }
+}

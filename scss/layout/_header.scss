@@ -1,0 +1,121 @@
+$nav-bg: #0b0719;
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+.navbar {
+    min-height: 80px;
+    padding: 10px 0;
+    background: rgba($nav-bg, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.3s ease;
+
+    // NEW: puts logo and menu on the same row
+    .container-custom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .navbar-brand {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+
+        .brand-dot {
+            color: $accent-purple;
+        }
+    }
+
+    .navbar-nav {
+        gap: clamp(12px, 1.5vw, 24px);
+        align-items: center;
+    }
+
+    .nav-link {
+        position: relative;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 12px 0;
+        white-space: nowrap;
+        transition: color 0.3s ease;
+
+        &:hover,
+        &.active {
+            color: #ffffff;
+        }
+
+        &.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 5px;
+            width: 100%;
+            height: 2px;
+            background: $accent-purple;
+            border-radius: 2px;
+        }
+    }
+
+    .nav-item:last-child .nav-link {
+        padding: 9px 20px;
+        border: 1px solid rgba($accent-lavender, 0.45);
+        border-radius: 50px;
+        color: #ffffff;
+
+        &:hover {
+            background: $accent-purple;
+            border-color: $accent-purple;
+        }
+
+        &.active::after {
+            display: none;
+        }
+    }
+
+    .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.3);
+
+        &:focus {
+            box-shadow: 0 0 0 0.15rem rgba($accent-purple, 0.3);
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .navbar {
+        .navbar-collapse {
+            padding: 15px 0 10px;
+        }
+
+        .navbar-nav {
+            align-items: stretch;
+            gap: 5px;
+        }
+
+        .nav-link {
+            display: inline-block;
+            width: fit-content;
+            padding: 10px 0;
+        }
+
+        .nav-item:last-child .nav-link {
+            margin-top: 8px;
+            padding: 9px 20px;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar {
+        min-height: 70px;
+
+        .navbar-brand {
+            font-size: 1.5rem;
+        }
+    }
+}

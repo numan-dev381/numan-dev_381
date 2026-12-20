@@ -1,0 +1,132 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba($accent-lavender, 0.18);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        transform: translateY(-8px);
+        border-color: $accent-purple;
+        box-shadow: 0 15px 35px rgba($accent-purple, 0.25);
+    }
+
+    .project-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.06);
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        // Styled tile for projects with no screenshot yet - looks intentional, not broken
+        &.project-media-placeholder {
+            flex-direction: column;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba($accent-purple, 0.18), rgba($accent-lavender, 0.08));
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.85rem;
+            font-weight: 500;
+
+            i {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 64px;
+                height: 64px;
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba($accent-lavender, 0.3);
+                border-radius: 18px;
+                color: $accent-lavender;
+                font-size: 1.8rem;
+            }
+        }
+    }
+
+    .project-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 24px;
+    }
+
+    .project-course {
+        margin-bottom: 8px;
+        color: $accent-lavender;
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    h3 {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    p {
+        flex: 1;
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+
+        span {
+            padding: 4px 12px;
+            background: rgba($accent-purple, 0.18);
+            border-radius: 50px;
+            color: $accent-lavender;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+    }
+
+    .project-links {
+        display: flex;
+        gap: 14px;
+        margin-top: auto;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+
+            &:hover {
+                color: $accent-lavender;
+            }
+        }
+
+        .project-link-pending {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+    }
+}

@@ -1,0 +1,169 @@
+$accent-purple: #8b5cf6;
+$accent-lavender: #c4b5fd;
+
+.hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(139, 92, 246, 0.2), transparent 45%),
+        linear-gradient(135deg, #100b2e, #32106b, #171044);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 0 30px;
+
+    .row {
+        min-height: calc(100vh - 130px);
+        min-height: calc(100svh - 130px);
+    }
+
+    h1 {
+        font-size: clamp(2.8rem, 5.5vw, 5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -2px;
+        margin: 15px 0;
+    }
+
+    h2 {
+        color: #b99aff;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: clamp(1rem, 1.3vw, 1.15rem);
+        line-height: 1.8;
+        max-width: 550px;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .hero-social {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba($accent-lavender, 0.35);
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+
+            &:hover {
+                background: $accent-purple;
+                border-color: $accent-purple;
+                color: #ffffff;
+                transform: translateY(-4px);
+            }
+        }
+    }
+}
+
+.hero-image {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+    height: clamp(380px, 75vh, 680px);
+    padding: 50px 50px 0; // empty space so the glow can fade out softly
+    object-fit: contain;
+    object-position: center bottom;
+    margin: 0 0 0 auto; // photo stays on the right side
+
+    // One soft, shiny glow in the same purple family as the background
+    filter:
+        drop-shadow(0 0 5px rgba($accent-lavender, 0.45))
+        drop-shadow(0 0 16px rgba($accent-purple, 0.35));
+
+    // Bottom edge fades into the background
+    -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+
+    // Scroll movement (value is set by js/script.js)
+    transform: translateY(calc(var(--parallax, 0) * 1px));
+    will-change: transform;
+
+    // Slow floating movement
+    animation: hero-float 6s ease-in-out infinite;
+}
+
+@keyframes hero-float {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-image {
+        animation: none;
+        transform: none;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .hero-image {
+        max-width: 460px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .hero {
+        text-align: center;
+        padding: 120px 0 30px;
+
+        .row {
+            min-height: auto;
+        }
+
+        p {
+            margin-inline: auto;
+        }
+
+        .hero-actions,
+        .hero-social {
+            justify-content: center;
+        }
+    }
+
+    .hero-image {
+        max-width: 420px;
+        height: 450px;
+        margin: 20px auto 0; // centered on tablet and phone
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        padding: 110px 0 20px;
+
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 3.5rem);
+            letter-spacing: -1px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+    }
+
+    .hero-image {
+        max-width: 340px;
+        height: 380px;
+        padding: 40px 40px 0;
+        margin: 15px auto 0;
+    }
+}
